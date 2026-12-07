@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Landing page
+- LP sections live in src/routes/index.tsx; shared pieces in src/components/lp/. Why: single-page LP.
+- Entry animations use the `Reveal` IntersectionObserver wrapper + `.reveal`/`.icon-anim` CSS in styles.css, disabled for reduced motion. Why: no animation library needed.
+- Brand assets (logo, favicon) are copied from suatese.ai into public/. Why: must match the reference site.
