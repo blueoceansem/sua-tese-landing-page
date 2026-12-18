@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowRight, Check, Clock, Scale, Gavel, Link2, Radio, FileText, GitBranch, Layers,
-  FileDown, ArrowLeftRight, Database, Search, Timer, Briefcase, AlertTriangle,
+  FileDown, ArrowLeftRight, Database, Search, Timer, Briefcase, AlertTriangle, Volume2,
 } from "lucide-react";
 import { Reveal } from "@/components/lp/Reveal";
 import { QuickScreen, DeepScreen } from "@/components/lp/Screens";
@@ -65,6 +65,54 @@ function Header() {
   );
 }
 
+function Vsl() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+  // React não grava o atributo "muted" no HTML do servidor; sem ele o navegador bloqueia o autoplay.
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = true;
+    v.play().catch(() => {});
+  }, []);
+  const unmute = () => {
+    const v = ref.current;
+    if (!v) return;
+    v.currentTime = 0;
+    v.muted = false;
+    v.controls = true;
+    setMuted(false);
+    void v.play();
+  };
+  return (
+    <div className="relative mx-auto mt-10 w-full max-w-4xl overflow-hidden rounded-2xl border border-border bg-black shadow-(--shadow-card)">
+      <video
+        ref={ref}
+        className="aspect-video w-full"
+        src="/video/vsl.mp4"
+        poster="/video/vsl-poster.jpg"
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+      />
+      {muted && (
+        <button
+          type="button"
+          onClick={unmute}
+          className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors hover:bg-black/35"
+          aria-label="Ativar o som e assistir do início"
+        >
+          <span className="pulse inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground sm:text-base">
+            <Volume2 className="size-5" />
+            Clique para ativar o som
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <section className="relative overflow-hidden">
@@ -80,6 +128,9 @@ function Hero() {
           <h1 className="mx-auto mt-6 max-w-5xl text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-foreground sm:text-6xl lg:text-7xl">
             Saiba em minutos como os tribunais decidem <span className="text-primary">sobre a sua tese.</span>
           </h1>
+        </Reveal>
+        <Reveal delay={180}>
+          <Vsl />
         </Reveal>
         <Reveal delay={240}>
           <p className="mx-auto mt-7 max-w-3xl text-lg leading-relaxed text-muted-foreground">
