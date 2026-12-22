@@ -141,6 +141,12 @@
 .float { animation: float-y 6s ease-in-out infinite; }
 .pulse { animation: pulse-ring 2s ease-out infinite; }
 .skeleton { background: linear-gradient(90deg, var(--border) 25%, var(--secondary) 50%, var(--border) 75%); background-size: 200% 100%; animation: shimmer 2.4s linear infinite; }
+@keyframes screen-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes caret-blink { 50% { opacity: 0; } }
+.screen-in { animation: screen-in .5s cubic-bezier(.2,.7,.2,1) both; }
+.bar-grow { transform-origin: left; animation: bar-grow 1s cubic-bezier(.2,.7,.2,1) .2s both; }
+.caret { animation: caret-blink .9s steps(1) infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; } .reveal.in, .reveal.in .icon-anim, .float, .pulse, .skeleton { animation: none; }
+  .reveal { opacity: 1; } .reveal.in, .reveal.in .icon-anim, .float, .pulse, .skeleton, .screen-in, .bar-grow, .caret { animation: none; }
 }
