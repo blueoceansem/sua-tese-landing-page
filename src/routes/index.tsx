@@ -22,11 +22,12 @@ export const Route = createFileRoute("/")({
 });
 
 const CTA = "Liberar minha consulta grátis";
+const SIGNUP_URL = "https://suatese.ai/cadastro";
 
 function CtaButton({ big = false }: { big?: boolean }) {
   return (
     <a
-      href="#formulario"
+      href={SIGNUP_URL}
       className={`group pulse inline-flex items-center justify-center gap-2 rounded-lg bg-primary font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-hover ${big ? "px-7 py-4 text-base" : "px-5 py-3 text-sm"}`}
     >
       {CTA}
@@ -56,7 +57,7 @@ function Header() {
           <a href="#funcionalidades" className="transition-colors hover:text-primary-foreground">Consulta Rápida</a>
           <a href="#profunda" className="transition-colors hover:text-primary-foreground">Pesquisa Profunda</a>
         </nav>
-        <a href="#formulario" className="group inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover">
+        <a href={SIGNUP_URL} className="group inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover">
           <span className="hidden sm:inline">{CTA}</span><span className="sm:hidden">Consulta grátis</span>
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
         </a>
@@ -256,7 +257,7 @@ function LeadForm() {
     if (!area || !quem) return setErro("Responda as duas perguntas.");
     setErro("");
     setEnviando(true);
-    window.location.href = "https://suatese.ai/";
+    window.location.href = SIGNUP_URL;
   };
 
   const input = "w-full rounded-lg border border-input bg-card px-4 py-3 text-foreground outline-hidden transition-shadow placeholder:text-muted-foreground focus:border-primary focus:ring-3 focus:ring-primary/15";
