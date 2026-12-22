@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
-  ArrowRight, Check, Clock, Scale, Gavel, Link2, Radio, FileText, GitBranch, Layers,
+  ArrowRight, Clock, Scale, Gavel, Link2, Radio, FileText, GitBranch, Layers,
   FileDown, ArrowLeftRight, Database, Search, Timer, Briefcase, AlertTriangle, Volume2,
 } from "lucide-react";
 import { Reveal } from "@/components/lp/Reveal";
@@ -122,7 +122,7 @@ function Hero() {
       <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-20 text-center sm:px-8 sm:pt-28">
         <Reveal>
           <p className="mx-auto max-w-2xl text-sm font-medium text-primary">
-            Pesquisa de jurisprudência com inteligência artificial para advogados autônomos, equipes e escritórios.
+            Pesquisa de jurisprudência com IA para advogados
           </p>
         </Reveal>
         <Reveal delay={120}>
@@ -134,14 +134,14 @@ function Hero() {
           <Vsl />
         </Reveal>
         <Reveal delay={240}>
-          <p className="mx-auto mt-7 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            Você escreve a tese. A Sua Tese pesquisa em mais de 18 milhões de decisões de 91 tribunais e órgãos e devolve a viabilidade, o entendimento predominante, as divergências e os precedentes para conferir na origem.
+          <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            Escreva a tese e receba a viabilidade, o entendimento predominante e os precedentes para conferir na origem.
           </p>
         </Reveal>
         <Reveal delay={360} className="mt-10 flex flex-col items-center gap-4">
           <CtaButton big />
           <p className="max-w-md text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">Primeira Consulta Rápida grátis.</span> Sem cartão. Resultado em cerca de 1 a 2 minutos.
+            <span className="font-semibold text-foreground">Primeira consulta grátis.</span> Sem cartão.
           </p>
         </Reveal>
         <Reveal delay={200} className="mt-12 grid grid-cols-3 gap-4 border-y border-border py-6 sm:mx-auto sm:max-w-3xl">
@@ -180,12 +180,12 @@ function Problems() {
           <Reveal><Eyebrow icon={Clock}>Problemas que a Sua Tese resolve</Eyebrow></Reveal>
           <Reveal delay={100}>
             <h2 className="mt-5 text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-5xl">
-              O cliente quer uma resposta hoje. A peça tem prazo. <span className="text-primary">A jurisprudência não cabe numa tarde.</span>
+              O cliente quer resposta hoje. <span className="text-primary">A jurisprudência não cabe numa tarde.</span>
             </h2>
           </Reveal>
           <Reveal delay={200}>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              Responder se a tese tem chance e fundamentá-la exige abrir portais, ler dezenas de decisões, comparar turmas e separar o que ajuda do que atrapalha. Quem faz sozinho perde horas que não viram honorários. Quem delega ainda precisa conferir tudo o que voltou.
+              São horas pesquisando que não viram honorários.
             </p>
           </Reveal>
         </div>
@@ -210,7 +210,7 @@ function Problems() {
               <div><div className="text-2xl font-bold text-primary">R$ 9 mil</div><div className="text-xs text-muted-foreground">10 teses/mês</div></div>
             </div>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              Se cada pesquisa leva 3 horas e a sua hora vale R$ 300, 10 teses por mês somam R$ 9 mil em horas que não viraram honorários. Com a Sua Tese, <span className="font-semibold text-foreground">a resposta ao cliente sai em 1 a 2 minutos</span> e <span className="font-semibold text-foreground">a pesquisa para fundamentar a peça em 4 a 5 minutos</span>. <span className="text-xs">(Exemplo ilustrativo.)</span>
+              Com a Sua Tese, <span className="font-semibold text-foreground">a resposta sai em 1 a 2 minutos</span> e <span className="font-semibold text-foreground">a fundamentação em 4 a 5</span>. <span className="text-xs">(Exemplo ilustrativo.)</span>
             </p>
           </Reveal>
         </div>
@@ -219,88 +219,14 @@ function Problems() {
   );
 }
 
-function Choice({ name, options, value, onChange }: { name: string; options: string[]; value: string; onChange: (v: string) => void }) {
+function MidCta() {
   return (
-    <div className="grid gap-2 sm:grid-cols-3">
-      {options.map((o) => (
-        <label key={o} className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-3 text-sm transition-all ${value === o ? "border-primary bg-accent font-semibold text-primary" : "border-input bg-card text-foreground hover:border-primary/50"}`}>
-          <input type="radio" name={name} value={o} checked={value === o} onChange={() => onChange(o)} className="sr-only" required />
-          <span className={`grid size-4 shrink-0 place-items-center rounded-full border ${value === o ? "border-primary bg-primary" : "border-input"}`}>
-            {value === o && <Check className="size-3 text-primary-foreground" />}
-          </span>
-          {o}
-        </label>
-      ))}
-    </div>
-  );
-}
-
-function formatPhone(v: string) {
-  const d = v.replace(/\D/g, "").slice(0, 11);
-  if (d.length <= 2) return d.length ? `(${d}` : "";
-  if (d.length <= 7) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
-  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
-}
-
-function LeadForm() {
-  const [nome, setNome] = useState("");
-  const [whats, setWhats] = useState("");
-  const [area, setArea] = useState("");
-  const [quem, setQuem] = useState("");
-  const [erro, setErro] = useState("");
-  const [enviando, setEnviando] = useState(false);
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    if (nome.trim().length < 2) return setErro("Informe seu nome.");
-    if (whats.replace(/\D/g, "").length < 10) return setErro("Informe o WhatsApp com DDD.");
-    if (!area || !quem) return setErro("Responda as duas perguntas.");
-    setErro("");
-    setEnviando(true);
-    window.location.href = SIGNUP_URL;
-  };
-
-  const input = "w-full rounded-lg border border-input bg-card px-4 py-3 text-foreground outline-hidden transition-shadow placeholder:text-muted-foreground focus:border-primary focus:ring-3 focus:ring-primary/15";
-
-  return (
-    <section id="formulario" className="relative scroll-mt-16 overflow-hidden">
-      <div className="grid-lines pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]" />
-      <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-        <div className="grid items-center gap-12 rounded-3xl bg-accent p-6 sm:p-12 lg:grid-cols-[1fr_1.2fr]">
-          <div>
-            
-            <Reveal delay={100}>
-              <h2 className="mt-5 text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-5xl">Libere sua primeira consulta grátis</h2>
-            </Reveal>
-            <Reveal delay={200}><p className="mt-5 text-lg text-muted-foreground">Preencha e vá direto para a pesquisa. Sem cartão.</p></Reveal>
-          </div>
-          <Reveal delay={150}>
-            <form onSubmit={submit} noValidate className="space-y-5 rounded-2xl border border-border bg-card p-6 shadow-(--shadow-card) sm:p-8">
-              <div className="space-y-2">
-                <label htmlFor="nome" className="text-sm font-semibold text-foreground">Seu nome</label>
-                <input id="nome" className={input} value={nome} onChange={(e) => setNome(e.target.value)} autoComplete="name" maxLength={100} />
-              </div>
-              <div className="space-y-2">
-                <label htmlFor="whats" className="text-sm font-semibold text-foreground">Seu WhatsApp</label>
-                <input id="whats" type="tel" inputMode="tel" placeholder="Telefone com DDD" className={input} value={whats} onChange={(e) => setWhats(formatPhone(e.target.value))} autoComplete="tel" />
-              </div>
-              <fieldset className="space-y-2">
-                <legend className="mb-2 text-sm font-semibold text-foreground">Qual é a sua principal área de atuação?</legend>
-                <Choice name="area" options={["Trabalhista", "Cível", "Outra"]} value={area} onChange={setArea} />
-              </fieldset>
-              <fieldset className="space-y-2">
-                <legend className="mb-2 text-sm font-semibold text-foreground">Quem pesquisa jurisprudência hoje?</legend>
-                <Choice name="quem" options={["Eu mesmo, sem estagiário", "Tenho estagiário ou júnior", "Divido com o escritório"]} value={quem} onChange={setQuem} />
-              </fieldset>
-              {erro && <p role="alert" className="text-sm font-medium text-destructive">{erro}</p>}
-              <button type="submit" disabled={enviando} className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-4 font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-hover disabled:opacity-70">
-                {CTA}
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </button>
-            </form>
-          </Reveal>
-        </div>
-      </div>
+    <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+      <Reveal className="flex flex-col items-center gap-4 rounded-3xl bg-accent px-6 py-12 text-center">
+        <h2 className="text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-4xl">Teste com uma tese sua, agora.</h2>
+        <CtaButton big />
+        <p className="text-sm text-muted-foreground">Primeira consulta grátis. Sem cartão.</p>
+      </Reveal>
     </section>
   );
 }
@@ -346,38 +272,23 @@ function Features() {
         <div className="mx-auto max-w-3xl text-center">
           <Reveal className="flex justify-center"><Eyebrow icon={Layers}>Principais funcionalidades</Eyebrow></Reveal>
           <Reveal delay={100}><h2 className="mt-5 text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-5xl">Duas pesquisas, para dois momentos do seu caso</h2></Reveal>
-          <Reveal delay={200}><p className="mt-5 text-lg text-muted-foreground">A Consulta Rápida responde se existe caminho. A Pesquisa Profunda mostra como fundamentar.</p></Reveal>
+          <Reveal delay={200}><p className="mt-5 text-lg text-muted-foreground">A Rápida diz se existe caminho. A Profunda mostra como fundamentar.</p></Reveal>
         </div>
         <div className="mt-16">
-          <ModeHead icon={Search} name="Consulta Rápida" time="cerca de 1 a 2 minutos" use="para orientar o cliente e triar o caso" />
+          <ModeHead icon={Search} name="Consulta Rápida" time="cerca de 1 a 2 minutos" use="para orientar o cliente" />
           <FeatureGrid items={[
-            { icon: Scale, t: "Viabilidade da tese", d: "Positiva, negativa ou neutra, com a explicação e a contagem dos julgados que sustentam a leitura." },
-            { icon: Gavel, t: "O que os tribunais decidem", d: "Receba o entendimento predominante, as divergências e os alertas, inclusive quando o cenário é contrário." },
-            { icon: Link2, t: "Julgados para conferir", d: "Cada julgado traz tribunal, número e data, com link direto quando o tribunal oferece." },
+            { icon: Scale, t: "Viabilidade da tese", d: "Positiva, negativa ou neutra, com a contagem de julgados." },
+            { icon: Gavel, t: "O que os tribunais decidem", d: "Entendimento predominante, divergências e alertas." },
+            { icon: Link2, t: "Julgados para conferir", d: "Tribunal, número, data e link direto." },
           ]} />
         </div>
         <div className="mt-20">
-          <ModeHead id="profunda" icon={Layers} name="Pesquisa Profunda" time="cerca de 4 a 5 minutos" use="para fundamentar a inicial, a defesa ou o recurso" />
+          <ModeHead id="profunda" icon={Layers} name="Pesquisa Profunda" time="cerca de 4 a 5 minutos" use="para fundamentar a peça" />
           <FeatureGrid items={[
-            { icon: Radio, t: "Consulta ao vivo nos tribunais", d: "Soma ao acervo a busca ao vivo nos portais de tribunais que têm busca pública." },
-            { icon: FileText, t: "Acórdãos-chave em ficha", d: "Ementa, data e, quando o tribunal informa, relator, órgão julgador e link de cada acórdão-chave, conferido na base de origem." },
-            { icon: GitBranch, t: "Mapa de divergência", d: "Veja como os órgãos julgadores decidem e onde há dissenso." },
-            { icon: Layers, t: "Plano de sustentação", d: "Receba um plano de sustentação em camadas e a recomendação estratégica." },
-            { icon: FileDown, t: "Word no formato de peça", d: "Leve tudo em Word, organizado para você ir direto para a redação." },
-            { icon: ArrowLeftRight, t: "Pesquise dos dois lados", d: "Escolha sustentar a tese, atacá-la ou ler o cenário de forma neutra, e veja o que a outra parte pode usar contra você." },
+            { icon: Radio, t: "Busca ao vivo nos tribunais", d: "Acervo próprio + portais públicos em tempo real." },
+            { icon: GitBranch, t: "Acórdãos-chave e divergências", d: "Fichas conferidas na origem e mapa de dissenso." },
+            { icon: FileDown, t: "Pronto em Word", d: "Plano de sustentação organizado para a redação." },
           ]} />
-          <Reveal className="mt-6 flex flex-col items-start gap-5 rounded-2xl bg-ink p-8 text-primary-foreground sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary"><Database className="icon-anim size-6" /></span>
-              <div>
-                <div className="text-lg font-semibold">Acervo que cresce toda noite</div>
-                <div className="text-ink-foreground">Mais de 18 milhões de decisões de 91 tribunais e órgãos.</div>
-              </div>
-            </div>
-          </Reveal>
-          <Reveal className="mt-8 text-center text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">Nota:</span> A Sua Tese entrega a pesquisa. A estratégia e a peça continuam sendo suas.
-          </Reveal>
         </div>
       </div>
     </section>
@@ -393,11 +304,10 @@ function FinalCta() {
           <div>
             <Eyebrow icon={Gavel}>Comece por uma tese sua</Eyebrow>
             <h2 className="mt-5 text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-5xl">Antes de responder ao cliente, veja como os tribunais decidem.</h2>
-            <p className="mt-5 text-lg text-muted-foreground">Faça a primeira Consulta Rápida com uma tese real e use a Pesquisa Profunda quando precisar da fundamentação completa para a peça.</p>
           </div>
           <div className="flex flex-col items-start gap-3 lg:items-end">
             <CtaButton big />
-            <p className="text-sm text-muted-foreground">Primeira Consulta Rápida grátis. Sem cartão.</p>
+            <p className="text-sm text-muted-foreground">Primeira consulta grátis. Sem cartão.</p>
           </div>
         </div>
       </Reveal>
@@ -426,7 +336,7 @@ function Index() {
       <main>
         <Hero />
         <Problems />
-        <LeadForm />
+        <MidCta />
         <Features />
         <FinalCta />
       </main>
